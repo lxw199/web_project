@@ -4,5 +4,10 @@
 $.ajaxPrefilter(function(options) {
   // 在发起真正的 Ajax 请求之前，统一拼接请求的根路径
   options.url = 'http://ajax.frontend.itheima.net' + options.url
+  
+  //统一为权限的的接口，设置header请求头
+  options.headers={
+     Authorization: locationStorage.getItem("token") || "",
+  }
 })
 
